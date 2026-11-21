@@ -1,0 +1,12 @@
+Ref,Qty,Part,Notes,Unit cost,Line total,Link
+U1,1,MCU module on a 1x10 header (example),Any 3.3 V module with 2 PWM pins and GND on the same header,4.00,4.00,
+J3,1,1x10 female header 2.54 mm,MCU module plugs in; module stays removable,0.30,0.30,
+"R1,R2",2,470 Ω 1/4 W,Base resistor: (3.3 V − 0.7 V) / 470 Ω = 5.5 mA,0.02,0.04,
+"R3,R4",2,10 kΩ 1/4 W,Base pulldown: LED off while the MCU is off or booting,0.02,0.04,
+"Q1,Q2",2,2N3904 NPN TO-92,Low-side switch; 200 mA max (datasheet),0.10,0.20,
+"J1,J2",2,JST XH 2P header + plug,"LED strip plug: pin 1 +12V, pin 2 LED −",0.20,0.40,
+J4,1,KF301 2P screw terminal 5.0 mm,12 V in,0.15,0.15,
+PCB,1,Perfboard 2.54 mm,Cut to 19 x 16 holes,1.00,1.00,
+"LED1,LED2",2,12 V LED strip 20 cm,About 80 mA each (estimate; measure),1.50,3.00,
+PS1,1,12 V 1 A adapter,Example supply,4.00,4.00,
+TOTAL,,,Example prices,,13.13,

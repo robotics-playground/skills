@@ -1,0 +1,9 @@
+Channel,Signal,Net,MCU pin,Socket pin,Plug pin,Wire
+1,PWM,PWM1_MCU,GPIO3,J3-3,-,-
+1,LED −,LED1_K,-,-,J1-2,black
+1,+12V,+12V,-,-,J1-1,red
+2,PWM,PWM2_MCU,GPIO4,J3-4,-,-
+2,LED −,LED2_K,-,-,J2-2,black
+2,+12V,+12V,-,-,J2-1,red
+-,GND,GND,GND,J3-1,J4-2,black
+-,+12V in,+12V,-,-,J4-1,red

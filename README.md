@@ -12,6 +12,7 @@ This repository provides reusable skills that help developers with common roboti
 - ROS (Robot Operating System) integration
 - Hardware interface programming
 - Path planning and navigation algorithms
+- Interactive 3D build guides for hardware and electronics projects
 
 ## Available Skills
 
@@ -19,6 +20,7 @@ Each skill is a self-contained module under `skills/`.
 
 | Skill | What it does |
 |---|---|
+| [`building-3d-hardware-guides`](skills/building-3d-hardware-guides/) | Interactive 3D build guide for a hardware project, in the style of learn-esp32 / learn-arduino sites. Ships a runnable Vite + three.js template (toon look, lessons with callouts, perfboard from a layout table with a solder-side wire router, X-ray and flip views, simulation panel, STEP machine model, Claude artifact export) with an example LED dimmer, plus references for board layout, scenes, lesson writing, mutation-checked tests and publishing. |
 | [`cpp-embedded`](skills/cpp-embedded/) | Expert guidance for C/C++ on embedded systems and microcontrollers (STM32 / ESP32 / Arduino, FreeRTOS / Zephyr, bare-metal firmware, MISRA, debugging HardFaults). |
 | [`cv-detection`](skills/cv-detection/) | Computer vision + object detection in ROS 2 with OpenCV, YOLO, TensorRT, OAK-D, RealSense — defect detection and depth-camera pipelines. |
 | [`dim-diagram`](skills/dim-diagram/) | Turn phone photos (with a printable ChArUco board) into a CAD-style 3-view dimensioned drawing (SVG/PDF/DXF) — homography rectification, sub-pixel measurement, ezdxf output; phone capture guide for ±1–2% accuracy; exports a metric bundle for `photogrammetry-3d`. |
