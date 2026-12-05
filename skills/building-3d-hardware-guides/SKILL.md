@@ -11,6 +11,13 @@ The user builds from the guide, so the guide must show the build **as it will re
 
 `template/` is a working starter app (Vite + three.js, toon style) with a small example build: a two-channel LED dimmer. Copy it, then replace the example. Its `README.md` lists what to change, file by file.
 
+## Template rule: 70 % template, 30 % adapt
+
+- **Keep about 70 % from the template.** App shell, stage, toon style, UI modules, lesson object shape, docs-import pattern, test pattern, tools. Do not rewrite a module that works only to change its style.
+- **Adapt about 30 % to the real use case.** Change what the build really needs. A mechanical build has no perfboard: replace the board layout and board tests with an assembly table (parts, screws, joints) and tests against it. Add scene features the build needs (exploded view, part-by-part reveal).
+- Before you start, list which template modules you keep, change, or drop, and why. Show the list to the user.
+- A template feature that does not fit the build is dropped, not faked. Example: no X-ray or Flip button when there is no board.
+
 ## Workflow
 
 1. **Collect the build docs.** BOM (CSV), pin map (CSV), wiring doc with a placement table and a net table. If they do not exist, write them with the user first. The guide never holds the only copy of a fact.
