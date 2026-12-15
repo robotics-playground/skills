@@ -24,8 +24,12 @@ row 1 at the back edge. Parts on the top side, wires on the solder side.
 | R4 | 10 kΩ, channel 2 pulldown | 13,6 13,10 |
 | J2 | XH 2P, LED strip 2 | 10,12 11,12 |
 | J4 | KF301 screw terminal, 12 V in | 16,3 18,3 |
+| H1 | M2 standoff + screw, front left | 1,16 |
+| H2 | M2 standoff + screw, front right | 19,16 |
+| H3 | M2 standoff + screw, back, between J3 and J4 | 13,1 |
 
-Rails on the solder side: GND on row 14, +12V on row 15, full width.
+Rails on the solder side: GND on row 14, +12V on row 15, columns 2 to 18 (they stop one hole short of
+the side edges, so the standoffs H1 and H2 clear them). Drill the three mounting holes to 2.2 mm.
 
 ## 3. Net table
 
@@ -58,3 +62,5 @@ const uint32_t PWM_FREQUENCY_HZ = 1000;
 4. Solder J1, J2, J3 and J4.
 5. Lay the GND and +12V rails on the solder side, then the signal wires.
 6. Check continuity of every net in section 3 before power-up.
+7. Screw the three M2 standoffs into H1, H2 and H3.
+8. Plug the MCU module into J3.

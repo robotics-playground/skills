@@ -1,0 +1,134 @@
+- generic [ref=f1e2]:
+  - navigation "Main" [ref=f1e3]:
+    - button "Home" [ref=f1e7] [cursor=pointer]
+    - button "Lessons" [ref=f1e11] [cursor=pointer]
+    - button "Parts" [ref=f1e15] [cursor=pointer]
+    - button "Reference" [ref=f1e19] [cursor=pointer]
+    - generic [ref=f1e23]:
+      - generic [ref=f1e24]: STYLE
+      - combobox "Visual style" [ref=f1e25]:
+        - option "Ink toon" [selected]
+        - option "Workbench"
+        - option "Textbook"
+        - option "Map"
+    - generic [ref=f1e26]: Exampleproject
+  - banner [ref=f1e27]:
+    - heading "LEARN LED DIMMER" [level=1] [ref=f1e28]
+    - paragraph [ref=f1e29]: PLAN · SOLDER · WIRE · RUN
+  - generic [ref=f1e36]:
+    - generic [ref=f1e40]:
+      - generic [ref=f1e41]: LED DIMMER BUILD
+      - generic [ref=f1e42]: 0/4
+    - generic [ref=f1e45]:
+      - generic [ref=f1e46]: LESSON 3
+      - generic [ref=f1e47]: 2 CHANNELS
+  - main [ref=f1e48]:
+    - generic:
+      - generic [ref=f1e241]:
+        - heading "J3 socket" [level=3] [ref=f1e242]
+        - paragraph [ref=f1e243]: MCU module plugs in here.
+      - generic [ref=f1e247]:
+        - heading "J4 · 12 V in" [level=3] [ref=f1e248]
+        - paragraph [ref=f1e249]: +12V right, GND left.
+      - generic [ref=f1e253]:
+        - heading "J1, J2" [level=3] [ref=f1e254]
+        - paragraph [ref=f1e255]: LED plugs on the front edge.
+    - generic [ref=f1e136]:
+      - generic [ref=f1e137]:
+        - generic [ref=f1e138]: SCHEMATIC
+        - button "Enlarge schematic" [ref=f1e139] [cursor=pointer]
+      - img "Schematic" [ref=f1e256]:
+        - generic [ref=f1e257]:
+          - generic [ref=f1e258]: GPIO3
+          - generic [ref=f1e260]: R1 470
+          - generic [ref=f1e263]: R3
+          - generic [ref=f1e268]: +12V
+          - generic [ref=f1e270]: LED
+    - generic: Drag or WASD to pan · Q / R rotate · E explode · Right-drag to orbit · Scroll to zoom
+    - generic [ref=f1e51]:
+      - button "Rotate left (Q)" [ref=f1e52] [cursor=pointer]
+      - button "Rotate right (R)" [ref=f1e55] [cursor=pointer]
+      - button "Zoom out" [ref=f1e59] [cursor=pointer]
+      - button "Zoom in" [ref=f1e61] [cursor=pointer]
+      - button "Reset view" [ref=f1e65] [cursor=pointer]
+      - button "Show or hide labels" [ref=f1e68] [cursor=pointer]
+      - button "Exploded view (E)" [ref=f1e71] [cursor=pointer]
+      - 'button "X-ray: see the wires under the board" [ref=f1e74] [cursor=pointer]'
+      - 'button "Flip: view from below / above (or right-drag under the board)" [ref=f1e77] [cursor=pointer]'
+    - generic [ref=f1e80]: 3D parts are visual models. Sizes marked estimate in the docs.
+  - generic [ref=f1e82]:
+    - button "Restart" [ref=f1e83] [cursor=pointer]
+    - button "Step back" [ref=f1e86] [cursor=pointer]
+    - button "Play or pause" [ref=f1e89] [cursor=pointer]
+    - button "Playback speed" [ref=f1e92] [cursor=pointer]: 1×
+    - button "Step forward" [ref=f1e93] [cursor=pointer]
+    - generic [ref=f1e96]: STEP 7 / 7
+  - generic [ref=f1e98]:
+    - tablist [ref=f1e99]:
+      - tab "OVERVIEW" [ref=f1e162] [cursor=pointer]
+      - tab "PARTS" [ref=f1e166] [cursor=pointer]
+      - tab "STEPS" [ref=f1e170] [cursor=pointer]
+      - tab "TRY IT" [ref=f1e174] [cursor=pointer]
+    - generic [ref=f1e100]:
+      - heading "Solder the board, wires underneath" [level=2] [ref=f1e274]
+      - paragraph [ref=f1e275]: Unplug the 12 V adapter before you solder or change a wire.
+      - paragraph [ref=f1e276]:
+        - text: All parts sit on the
+        - strong [ref=f1e277]: top side
+        - text: . All wires run on the
+        - strong [ref=f1e278]: solder side
+        - text: . Use
+        - strong [ref=f1e279]: X-ray
+        - text: or
+        - strong [ref=f1e280]: Flip
+        - text: to see them.
+      - list [ref=f1e281]:
+        - listitem [ref=f1e282]:
+          - generic [ref=f1e286]:
+            - text: Cut the perfboard to
+            - strong [ref=f1e287]: 19 x 16 holes
+            - text: .
+        - listitem [ref=f1e288]:
+          - generic [ref=f1e292]:
+            - strong [ref=f1e293]: X-ray
+            - text: shows the wiring through the board.
+      - generic [ref=f1e294]:
+        - heading "Key words" [level=3] [ref=f1e295]
+        - generic [ref=f1e296]:
+          - term [ref=f1e297]: Rail
+          - definition [ref=f1e298]: Long bare wire along a row that many parts connect to, for example GND.
+          - term [ref=f1e299]: Continuity check
+          - definition [ref=f1e300]: "Multimeter beep test: is there a connection between two points?"
+      - heading "Specs" [level=3] [ref=f1e301]
+      - table [ref=f1e302]:
+        - rowgroup [ref=f1e303]:
+          - row [ref=f1e304]:
+            - columnheader "ITEM" [ref=f1e305]
+            - columnheader "VALUE" [ref=f1e306]
+            - columnheader "SOURCE" [ref=f1e307]
+        - rowgroup [ref=f1e308]:
+          - row [ref=f1e309]:
+            - cell "Board" [ref=f1e310]
+            - cell "19 x 16 holes, 48.3 x 40.6 mm" [ref=f1e311]
+            - cell "docs/wiring.md 2" [ref=f1e312]
+          - row [ref=f1e313]:
+            - cell "Mounting" [ref=f1e314]
+            - cell "3 x M2 standoff, 10 mm" [ref=f1e315]
+            - cell "docs/wiring.md 2" [ref=f1e316]
+          - row [ref=f1e317]:
+            - cell "Hole pitch" [ref=f1e318]
+            - cell "2.54 mm" [ref=f1e319]
+            - cell "datasheet" [ref=f1e320]
+      - button "Mark lesson done" [ref=f1e321] [cursor=pointer]
+  - generic [ref=f1e101]:
+    - heading "LESSONS" [level=2] [ref=f1e103]
+    - button "Previous lessons" [ref=f1e104] [cursor=pointer]
+    - generic [ref=f1e107]:
+      - button "1. Meet the system" [ref=f1e226] [cursor=pointer]
+      - button "2. Drive one LED" [ref=f1e229] [cursor=pointer]
+      - button "3. Build the board" [ref=f1e232] [cursor=pointer]
+      - button "4. On the machine" [ref=f1e235] [cursor=pointer]
+    - button "Next lessons" [ref=f1e108] [cursor=pointer]
+  - generic:
+    - generic: LEARN LED DIMMER
+    - generic: DRAWING THE LESSONS · 4 / 4

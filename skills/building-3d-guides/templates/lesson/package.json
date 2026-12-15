@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "style-boards": "node tools/style-boards.mjs",
     "machine-model": "node tools/convert-step.mjs",
     "export-artifact": "vite build && node tools/export-artifact.mjs dist"
   },
@@ -15,6 +16,7 @@
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/oswald": "^5.3.1",
     "three": "^0.187.0"
   },
   "devDependencies": {

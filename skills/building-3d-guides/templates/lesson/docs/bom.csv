@@ -7,6 +7,7 @@ J3,1,1x10 female header 2.54 mm,MCU module plugs in; module stays removable,0.30
 "J1,J2",2,JST XH 2P header + plug,"LED strip plug: pin 1 +12V, pin 2 LED −",0.20,0.40,
 J4,1,KF301 2P screw terminal 5.0 mm,12 V in,0.15,0.15,
 PCB,1,Perfboard 2.54 mm,Cut to 19 x 16 holes,1.00,1.00,
+"H1,H2,H3",3,M2 x 10 mm brass standoff + M2 x 5 screw,Board feet in the three mounting holes,0.12,0.36,
 "LED1,LED2",2,12 V LED strip 20 cm,About 80 mA each (estimate; measure),1.50,3.00,
 PS1,1,12 V 1 A adapter,Example supply,4.00,4.00,
-TOTAL,,,Example prices,,13.13,
+TOTAL,,,Example prices,,13.49,

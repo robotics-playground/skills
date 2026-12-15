@@ -1,0 +1,277 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic:
+      - generic: "1"
+      - generic: "2"
+      - generic: "3"
+      - generic: "4"
+      - generic: "5"
+      - generic: "6"
+    - generic:
+      - generic: "1"
+      - generic: "2"
+      - generic: "3"
+      - generic: "4"
+      - generic: "5"
+      - generic: "6"
+    - generic:
+      - generic: A
+      - generic: B
+      - generic: C
+      - generic: D
+    - generic:
+      - generic: A
+      - generic: B
+      - generic: C
+      - generic: D
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - text: BENCH ROBOTICS
+        - emphasis [ref=e6]: //
+        - text: ARM-4
+      - generic [ref=e7]: DWG DM-4021
+      - generic [ref=e8]: ISOMETRIC VIEW
+      - generic [ref=e9]: REV A
+      - generic [ref=e10]: SHEET 1 OF 1
+      - 'button "Help: every control" [ref=e11] [cursor=pointer]': "? HELP"
+    - main [ref=e12]:
+      - generic:
+        - generic: DRAG · ORBIT
+        - generic: WHEEL · ZOOM
+        - generic: CLICK MAT · SEND TCP
+        - generic: DRAG ◎ · MOVE TARGET
+        - generic: SHIFT+DRAG ◎ · HEIGHT
+        - generic: "? · EVERY CONTROL"
+      - complementary:
+        - generic [ref=e15]:
+          - generic [ref=e16]:
+            - heading "SYSTEMS // CONTROL" [level=2] [ref=e17]
+            - generic [ref=e18]: S-01
+          - generic [ref=e19]:
+            - button "POWER P" [ref=e20] [cursor=pointer]:
+              - generic [ref=e22]: POWER
+              - generic [ref=e23]: P
+            - button "GRIPPER G" [ref=e24] [cursor=pointer]:
+              - generic [ref=e26]: GRIPPER
+              - generic [ref=e27]: G
+            - button "WRIST CAMERA C" [ref=e28] [cursor=pointer]:
+              - generic [ref=e30]: WRIST CAMERA
+              - generic [ref=e31]: C
+            - button "LED RING L" [ref=e32] [cursor=pointer]:
+              - generic [ref=e34]: LED RING
+              - generic [ref=e35]: L
+            - button "DEMO ROUTINE D" [ref=e36] [cursor=pointer]:
+              - generic [ref=e38]: DEMO ROUTINE
+              - generic [ref=e39]: D
+            - button "⌂ HOME POSE H" [ref=e40] [cursor=pointer]:
+              - generic [ref=e41]: ⌂
+              - generic [ref=e42]: HOME POSE
+              - generic [ref=e43]: H
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - heading "SHOW" [level=2] [ref=e46]
+            - generic [ref=e47]: S-02
+          - generic [ref=e48]:
+            - generic [ref=e49]:
+              - button "LABELS K" [ref=e50] [cursor=pointer]:
+                - text: LABELS
+                - generic [ref=e51]: K
+              - button "DIMS M" [ref=e52] [cursor=pointer]:
+                - text: DIMS
+                - generic [ref=e53]: M
+              - button "EXPLODE E" [ref=e54] [cursor=pointer]:
+                - text: EXPLODE
+                - generic [ref=e55]: E
+              - button "SECTION A-A X" [ref=e56] [cursor=pointer]:
+                - text: SECTION A-A
+                - generic [ref=e57]: X
+              - button "HOVER HIGHLIGHT + SPEC O" [ref=e58] [cursor=pointer]:
+                - text: HOVER HIGHLIGHT + SPEC
+                - generic [ref=e59]: O
+            - generic [ref=e60]:
+              - generic [ref=e61]: RENDER
+              - generic [ref=e62]:
+                - button "SHADED" [ref=e63] [cursor=pointer]
+                - button "LINE" [ref=e64] [cursor=pointer]
+                - button "X-RAY" [ref=e65] [cursor=pointer]
+            - button "LOW QUALITY · NO SHADOWS F2" [ref=e66] [cursor=pointer]:
+              - text: LOW QUALITY · NO SHADOWS
+              - generic [ref=e67]: F2
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - heading "ORTHOGRAPHIC // LIVE" [level=2] [ref=e70]
+            - generic [ref=e71]: O-04
+          - generic [ref=e73]:
+            - figure "FRONT" [ref=e74]
+            - figure "SIDE" [ref=e78]
+            - figure "TOP" [ref=e82]
+      - complementary:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - heading "UNIT ID" [level=2] [ref=e88]
+            - generic [ref=e89]: U-05
+          - generic [ref=e90]:
+            - generic [ref=e92]:
+              - generic [ref=e93]: UNIT ID
+              - strong [ref=e94]: ARM-4
+              - text: DESK MANIPULATOR
+            - generic [ref=e98]:
+              - 'generic "source: estimate" [ref=e99]':
+                - generic [ref=e100]: REACH
+                - generic [ref=e101]: 335 MM
+              - 'generic "source: estimate" [ref=e102]':
+                - generic [ref=e103]: PAYLOAD
+                - generic [ref=e104]: 150 G
+              - 'generic "source: decided" [ref=e105]':
+                - generic [ref=e106]: DOF
+                - generic [ref=e107]: 4 + GRIP
+              - 'generic "source: estimate" [ref=e108]':
+                - generic [ref=e109]: MASS
+                - generic [ref=e110]: 1.57 KG
+              - 'generic "source: estimate" [ref=e111]':
+                - generic [ref=e112]: REPEAT
+                - generic [ref=e113]: ±1.5 MM
+              - 'generic "source: decided" [ref=e114]':
+                - generic [ref=e115]: TCP SPEED
+                - generic [ref=e116]: 250 MM/S
+              - 'generic "source: decided" [ref=e117]':
+                - generic [ref=e118]: SUPPLY
+                - generic [ref=e119]: 6 V
+              - 'generic "source: decided" [ref=e120]':
+                - generic [ref=e121]: MCU
+                - generic [ref=e122]: ESP32-S3
+              - 'generic "source: listing" [ref=e123]':
+                - generic [ref=e124]: J1 SERVO
+                - generic [ref=e125]: DS3218MG
+              - 'generic "source: listing" [ref=e126]':
+                - generic [ref=e127]: J2 SERVO
+                - generic [ref=e128]: DS3218MG
+              - 'generic "source: listing" [ref=e129]':
+                - generic [ref=e130]: J3 SERVO
+                - generic [ref=e131]: MG996R
+              - 'generic "source: listing" [ref=e132]':
+                - generic [ref=e133]: J4 SERVO
+                - generic [ref=e134]: MG90S
+              - 'generic "source: listing" [ref=e135]':
+                - generic [ref=e136]: GRIP SERVO
+                - generic [ref=e137]: MG90S
+        - generic [ref=e138]:
+          - generic [ref=e139]:
+            - heading "JOINTS // KINEMATICS" [level=2] [ref=e140]
+            - generic [ref=e141]: K-06
+          - generic [ref=e142]:
+            - generic [ref=e143]:
+              - generic [ref=e144]: ANGLE · LIMIT MARGIN
+              - generic [ref=e145]: LOAD / STALL
+            - generic [ref=e146]:
+              - generic [ref=e147]:
+                - generic [ref=e148]: J1
+                - generic [ref=e149]: BASE YAW
+                - generic [ref=e150]: 0.0°
+              - generic "Position inside the joint limits -135° … 135°" [ref=e151]:
+                - generic [ref=e153]: "-135°"
+                - generic [ref=e154]: 135°
+              - generic "Gravity load / DS3218MG stall torque" [ref=e155]: 0 %
+            - generic [ref=e157]:
+              - generic [ref=e158]:
+                - generic [ref=e159]: J2
+                - generic [ref=e160]: SHOULDER
+                - generic [ref=e161]: 0.0°
+              - generic "Position inside the joint limits 5° … 175°" [ref=e162]:
+                - generic [ref=e164]: 5°
+                - generic [ref=e165]: 175°
+              - generic "Gravity load / DS3218MG stall torque" [ref=e166]: 0 %
+            - generic [ref=e168]:
+              - generic [ref=e169]:
+                - generic [ref=e170]: J3
+                - generic [ref=e171]: ELBOW
+                - generic [ref=e172]: 0.0°
+              - generic "Position inside the joint limits -150° … 30°" [ref=e173]:
+                - generic [ref=e175]: "-150°"
+                - generic [ref=e176]: 30°
+              - generic "Gravity load / MG996R stall torque" [ref=e177]: 0 %
+            - generic [ref=e179]:
+              - generic [ref=e180]:
+                - generic [ref=e181]: J4
+                - generic [ref=e182]: WRIST PITCH
+                - generic [ref=e183]: 0.0°
+              - generic "Position inside the joint limits -120° … 60°" [ref=e184]:
+                - generic [ref=e186]: "-120°"
+                - generic [ref=e187]: 60°
+              - generic "Gravity load / MG90S stall torque" [ref=e188]: 0 %
+            - generic [ref=e190]:
+              - generic [ref=e191]:
+                - generic [ref=e192]: TCP X
+                - generic [ref=e193]: "0"
+              - generic [ref=e194]:
+                - generic [ref=e195]: TCP Y
+                - generic [ref=e196]: "0"
+              - generic [ref=e197]:
+                - generic [ref=e198]: TCP Z
+                - generic [ref=e199]: "0"
+              - generic [ref=e200]:
+                - generic [ref=e201]: PITCH
+                - generic [ref=e202]: "0"
+              - generic [ref=e203]:
+                - generic [ref=e204]: SPEED
+                - generic [ref=e205]: "0"
+              - generic [ref=e206]:
+                - generic [ref=e207]: GRIP GAP
+                - generic [ref=e208]: "0"
+            - generic [ref=e209]: READY
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - heading "WRIST CAM // LIVE" [level=2] [ref=e212]
+            - generic [ref=e213]: C-07
+          - generic [ref=e215]:
+            - generic [ref=e217]: CAMERA OFF
+            - generic [ref=e218]: OV2640 · 66° · TOOL AXIS
+    - contentinfo [ref=e219]:
+      - generic [ref=e220]:
+        - generic [ref=e221]: ELEVATION — GENERAL ARRANGEMENT
+        - generic [ref=e222]: SCALE 1:1 (SCREEN)
+      - generic [ref=e223]: 0 · 50 · 100 MM
+      - generic [ref=e226]:
+        - generic [ref=e227]: VIEW
+        - button "ISO" [ref=e228] [cursor=pointer]
+        - button "FRONT" [ref=e229] [cursor=pointer]
+        - button "SIDE" [ref=e230] [cursor=pointer]
+        - button "TOP" [ref=e231] [cursor=pointer]
+      - generic [ref=e232]:
+        - generic [ref=e233]: RUN
+        - button "Pause" [ref=e234] [cursor=pointer]: ❚❚
+        - slider "Run speed" [ref=e235]: "1"
+        - status [ref=e236]: 1.00×
+      - generic [ref=e237]: ARM-4 // DESK MANIPULATOR
+  - status [ref=e239]:
+    - generic [ref=e240]:
+      - banner [ref=e241]:
+        - generic [ref=e242]:
+          - text: BENCH ROBOTICS
+          - emphasis [ref=e243]: //
+          - text: ARM-4
+        - generic [ref=e244]: DWG DM-4021 · PLOTTING
+      - generic [ref=e245]:
+        - img [ref=e246]:
+          - generic [ref=e259]: ARM-4 · SIDE ELEVATION · PLOT
+        - list [ref=e260]:
+          - listitem [ref=e261]:
+            - generic [ref=e262]: ▸ SCRIPT MODULES · THREE r187
+            - generic [ref=e263]: 573 MS
+          - listitem [ref=e264]:
+            - generic [ref=e265]: ▸ FONTS · JETBRAINS MONO 400 / 500 / 700
+            - generic [ref=e266]: 40 MS
+          - listitem [ref=e267]:
+            - generic [ref=e268]: ▸ STAGE · ROOM ENVIRONMENT · PMREM · SHADOW MAP
+            - generic [ref=e269]: 349 MS
+          - listitem [ref=e270]:
+            - generic [ref=e271]: ▸ BASE · HOUSING · BALLAST · PCB · LED RING
+            - generic [ref=e272]: 44 MS
+          - listitem [ref=e273]:
+            - generic [ref=e274]: ▸ TURNTABLE · BEARING ×18 BALLS · J1 SERVO
+            - generic [ref=e275]: 7.9 MS
+          - listitem [ref=e276]:
+            - generic [ref=e277]: ▸ SHOULDER · U-BRACKET · J2 SERVO
+            - generic [ref=e278]: 9.5 MS
+      - contentinfo [ref=e279]:
+        - generic [ref=e282]: 40 %

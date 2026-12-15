@@ -1,4 +1,4 @@
-import { icon } from './icons.js';
+import { icon } from '@core/icons.js';
 
 const GRAPH_SECONDS = 60;
 const SAMPLE_SECONDS = 0.25;
@@ -161,6 +161,14 @@ export class TryPanel {
     this.drawGraph();
   }
 
+  /** Graph colours from the page theme (CSS variables). Call again after a theme switch. */
+  readColors() {
+    const style = getComputedStyle(this.element);
+    const read = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
+    this.colors = { ink: read('--ink', '#1d2a44'), muted: read('--muted', '#6b6f7b'), accent: read('--accent', '#f2711c'), font: read('--font-head', 'sans-serif') };
+    return this.colors;
+  }
+
   drawGraph() {
     const canvas = this.element.querySelector('canvas.graph');
     if (!canvas) return;
@@ -169,14 +177,17 @@ export class TryPanel {
     const { width, height } = canvas;
     const y = (value) => height - ((value - minimum) / (maximum - minimum)) * height;
     const step = width / (GRAPH_SECONDS / SAMPLE_SECONDS);
+    const colors = this.colors ?? this.readColors();
     context.clearRect(0, 0, width, height);
-    context.fillStyle = 'rgba(29, 42, 68, 0.12)';
+    context.fillStyle = colors.ink;
+    context.globalAlpha = 0.12;
     this.samples.forEach((sample, index) => {
       const barHeight = sample.bar * height * 0.35;
       context.fillRect(index * step, height - barHeight, step + 0.5, barHeight);
     });
+    context.globalAlpha = 1;
     context.setLineDash([6, 6]);
-    context.strokeStyle = '#8b8f99';
+    context.strokeStyle = colors.muted;
     context.lineWidth = 1.5;
     for (const level of levels) {
       context.beginPath();
@@ -185,15 +196,15 @@ export class TryPanel {
       context.stroke();
     }
     context.setLineDash([]);
-    context.strokeStyle = '#f2711c';
+    context.strokeStyle = colors.accent;
     context.lineWidth = 3;
     context.beginPath();
     this.samples.forEach((sample, index) => {
       if (index === 0) context.moveTo(0, y(sample.line)); else context.lineTo(index * step, y(sample.line));
     });
     context.stroke();
-    context.fillStyle = '#6b6f7b';
-    context.font = '20px "Barlow Semi Condensed"';
+    context.fillStyle = colors.muted;
+    context.font = `20px ${colors.font}`;
     context.fillText(`${maximum} ${unit}`, 8, 22);
     context.fillText(barLabel, width - 70, height - 8);
   }

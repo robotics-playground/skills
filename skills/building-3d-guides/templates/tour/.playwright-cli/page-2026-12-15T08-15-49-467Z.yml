@@ -1,0 +1,59 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - banner [ref=f1e3]:
+      - generic [ref=f1e5]:
+        - text: BENCH ROBOTICS
+        - emphasis [ref=f1e6]: //
+        - text: ARM-4
+      - generic "Visual style (T)" [ref=f1e7]:
+        - combobox "Visual style" [ref=f1e8] [cursor=pointer]
+      - 'button "Help: every control" [ref=f1e9] [cursor=pointer]': "? HELP"
+    - main [ref=f1e10]
+    - contentinfo [ref=f1e13]:
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]: VIEW
+        - button "ISO" [ref=f1e16] [cursor=pointer]
+        - button "FRONT" [ref=f1e17] [cursor=pointer]
+        - button "SIDE" [ref=f1e18] [cursor=pointer]
+        - button "TOP" [ref=f1e19] [cursor=pointer]
+      - generic [ref=f1e20]:
+        - generic [ref=f1e21]: RUN
+        - button "Pause" [ref=f1e22] [cursor=pointer]: ❚❚
+        - slider "Run speed" [ref=f1e23]: "1"
+        - status [ref=f1e24]: 1.00×
+    - navigation "Panels" [ref=f1e25]:
+      - button "CONTROL" [ref=f1e26] [cursor=pointer]
+      - button "DATA" [ref=f1e27] [cursor=pointer]
+      - button "✕" [ref=f1e28] [cursor=pointer]
+  - status [ref=f1e29]:
+    - generic [ref=f1e30]:
+      - banner [ref=f1e31]:
+        - generic [ref=f1e32]:
+          - text: BENCH ROBOTICS
+          - emphasis [ref=f1e33]: //
+          - text: ARM-4
+        - generic [ref=f1e34]: DWG DM-4021 · PLOTTING
+      - generic [ref=f1e35]:
+        - img [ref=f1e36]:
+          - generic [ref=f1e49]: ARM-4 · SIDE ELEVATION · PLOT
+        - list [ref=f1e50]:
+          - listitem [ref=f1e51]:
+            - generic [ref=f1e52]: ▸ SCRIPT MODULES · THREE r187
+            - generic [ref=f1e53]: 39 MS
+          - listitem [ref=f1e54]:
+            - generic [ref=f1e55]: ▸ FONTS · JETBRAINS MONO
+            - generic [ref=f1e56]: 0.1 MS
+          - listitem [ref=f1e57]:
+            - generic [ref=f1e58]: ▸ STAGE · ROOM ENVIRONMENT · PMREM · SHADOW MAP
+            - generic [ref=f1e59]: 100 MS
+          - listitem [ref=f1e60]:
+            - generic [ref=f1e61]: ▸ BASE · HOUSING · BALLAST · PCB · LED RING
+            - generic [ref=f1e62]: 13 MS
+          - listitem [ref=f1e63]:
+            - generic [ref=f1e64]: ▸ TURNTABLE · BEARING ×18 BALLS · J1 SERVO
+            - generic [ref=f1e65]: 3.6 MS
+          - listitem [ref=f1e66]:
+            - generic [ref=f1e67]: ▸ SHOULDER · U-BRACKET · J2 SERVO
+            - generic [ref=f1e68]: 3.1 MS
+      - contentinfo [ref=f1e69]:
+        - generic [ref=f1e72]: 40 %

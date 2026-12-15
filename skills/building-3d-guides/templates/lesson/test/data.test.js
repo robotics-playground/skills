@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseCsv } from '../src/data/csv.js';
+import { parseCsv } from '@core/csv.js';
 import { partRows, pinRows, totalRow } from '../src/data/catalog.js';
 
 describe('parseCsv', () => {

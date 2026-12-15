@@ -1,0 +1,212 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]: Fleet Floor
+    - generic [ref=f2e9]:
+      - searchbox "Search robots, jobs and zones" [ref=f2e13]
+      - generic [ref=f2e14]: /
+    - button "AH-A Assembly Hall A 60 % stock · 5/5 active" [ref=f2e16] [cursor=pointer]:
+      - generic [ref=f2e17]: AH-A
+      - generic [ref=f2e18]:
+        - generic [ref=f2e19]: Assembly Hall A
+        - generic [ref=f2e20]: 60 % stock · 5/5 active
+    - generic [ref=f2e23]:
+      - generic [ref=f2e25]: Live
+      - generic [ref=f2e26]: 08:43
+    - generic [ref=f2e27]:
+      - button "Pause or run the simulation" [ref=f2e28] [cursor=pointer]
+      - button "Simulation speed" [ref=f2e31] [cursor=pointer]: 1×
+    - button "Alerts" [ref=f2e33] [cursor=pointer]
+    - generic "Visual style (T)" [ref=f2e36]:
+      - generic [ref=f2e37]: Style
+      - combobox "Visual style" [ref=f2e38] [cursor=pointer]:
+        - option "Soft toy"
+        - option "Dark lab" [selected]
+        - option "Map"
+    - generic [ref=f2e39]:
+      - generic [ref=f2e40]: OL
+      - generic [ref=f2e41]:
+        - generic [ref=f2e42]: Ops lead
+        - generic [ref=f2e43]: Shift B · North Works
+  - main [ref=f2e44]:
+    - navigation "Camera and simulation" [ref=f2e47]:
+      - button "Zoom in (+)" [ref=f2e48] [cursor=pointer]
+      - button "Zoom out (−)" [ref=f2e51] [cursor=pointer]
+      - button "Rotate left (Q)" [ref=f2e54] [cursor=pointer]
+      - button "Rotate right (R)" [ref=f2e57] [cursor=pointer]
+      - button "Home view of the site (H)" [ref=f2e61] [cursor=pointer]
+      - 'button "Low quality: no shadows, fewer trees (L)" [ref=f2e64] [cursor=pointer]'
+      - button "Keyboard shortcuts (?)" [ref=f2e67] [cursor=pointer]
+    - generic:
+      - text: Drag to pan · right-drag to orbit · scroll to zoom ·
+      - generic: "?"
+      - text: keys
+  - region "Key figures" [ref=f2e70]:
+    - generic [ref=f2e75]:
+      - generic [ref=f2e76]: Throughput
+      - generic [ref=f2e77]:
+        - generic [ref=f2e78]: "200"
+        - generic [ref=f2e79]: jobs/h
+      - generic [ref=f2e80]: 10 done · last 3 min
+    - generic [ref=f2e85]:
+      - generic [ref=f2e86]: Robots active
+      - generic [ref=f2e87]:
+        - generic [ref=f2e88]: "5"
+        - generic [ref=f2e89]: / 5
+      - generic [ref=f2e90]: 0 charging · 0 idle
+    - generic [ref=f2e95]:
+      - generic [ref=f2e96]: On-time jobs
+      - generic [ref=f2e97]:
+        - generic [ref=f2e98]: "100.0"
+        - generic [ref=f2e99]: "%"
+      - generic [ref=f2e100]: within 3 min · 0 queued
+  - complementary "Inspector" [ref=f2e101]:
+    - generic [ref=f2e102]:
+      - generic [ref=f2e106]:
+        - text: Site · AH-A
+        - heading "Assembly Hall A" [level=2] [ref=f2e107]
+      - button "Fly to it" [ref=f2e108] [cursor=pointer]
+    - generic [ref=f2e111]:
+      - generic [ref=f2e112]:
+        - generic [ref=f2e113]: Operational
+        - generic [ref=f2e114]: Assembly hall · 3 pick stations
+      - generic [ref=f2e115]:
+        - generic [ref=f2e116]:
+          - generic [ref=f2e117]: Rack stock
+          - generic [ref=f2e118]: "100"
+          - generic [ref=f2e119]: / 168 totes
+        - generic [ref=f2e120]:
+          - generic [ref=f2e121]: Jobs / h
+          - generic [ref=f2e122]: "200"
+          - generic [ref=f2e123]: 0 queued
+        - generic [ref=f2e124]:
+          - generic [ref=f2e125]: Robots
+          - generic [ref=f2e126]: 5/5
+          - generic [ref=f2e127]: 0 charging
+        - generic [ref=f2e128]:
+          - generic [ref=f2e129]: Chargers
+          - generic [ref=f2e130]: 2/2
+          - generic [ref=f2e131]: free
+      - generic [ref=f2e132]: Stock 60 %
+      - generic [ref=f2e135]: Pick stations
+      - list [ref=f2e136]:
+        - listitem [ref=f2e137]:
+          - button "Pick station 1" [ref=f2e138] [cursor=pointer]
+          - generic [ref=f2e139]: 1 on hand · 2 done
+          - generic [ref=f2e140]: Picking
+        - listitem [ref=f2e141]:
+          - button "Pick station 2" [ref=f2e142] [cursor=pointer]
+          - generic [ref=f2e143]: 1 on hand · 1 done
+          - generic [ref=f2e144]: Picking
+        - listitem [ref=f2e145]:
+          - button "Pick station 3" [ref=f2e146] [cursor=pointer]
+          - generic [ref=f2e147]: 1 on hand · 2 done
+          - generic [ref=f2e148]: Picking
+      - generic [ref=f2e149]: Racks
+      - list [ref=f2e150]:
+        - listitem [ref=f2e151]:
+          - button "Rack A1" [ref=f2e152] [cursor=pointer]
+          - generic [ref=f2e155]: 17/30
+        - listitem [ref=f2e156]:
+          - button "Rack A2" [ref=f2e157] [cursor=pointer]
+          - generic [ref=f2e160]: 18/30
+        - listitem [ref=f2e161]:
+          - button "Rack A3" [ref=f2e162] [cursor=pointer]
+          - generic [ref=f2e165]: 16/24
+        - listitem [ref=f2e166]:
+          - button "Rack A4" [ref=f2e167] [cursor=pointer]
+          - generic [ref=f2e170]: 17/30
+        - listitem [ref=f2e171]:
+          - button "Rack A5" [ref=f2e172] [cursor=pointer]
+          - generic [ref=f2e175]: 17/30
+        - listitem [ref=f2e176]:
+          - button "Rack A6" [ref=f2e177] [cursor=pointer]
+          - generic [ref=f2e180]: 15/24
+  - region "Job tracking" [ref=f2e181]:
+    - generic [ref=f2e182]:
+      - heading "Job tracking" [level=3] [ref=f2e183]
+      - generic [ref=f2e186]: latest job at this site
+    - generic [ref=f2e187]:
+      - list [ref=f2e188]:
+        - listitem [ref=f2e189]:
+          - generic [ref=f2e193]: Assigned
+          - generic [ref=f2e194]: 08:42:40
+        - listitem [ref=f2e195]:
+          - generic [ref=f2e197]: To pick
+          - generic [ref=f2e198]: 08:42:40
+        - listitem [ref=f2e199]:
+          - generic [ref=f2e201]: Picked
+          - generic [ref=f2e202]: ETA 08:43:12
+        - listitem [ref=f2e203]:
+          - generic [ref=f2e205]: To drop
+          - generic [ref=f2e206]: ETA 08:43:12
+        - listitem [ref=f2e207]:
+          - generic [ref=f2e209]: Done
+          - generic [ref=f2e210]: ETA 08:43:33
+      - generic [ref=f2e211]:
+        - generic [ref=f2e212]:
+          - button "J-0025" [ref=f2e213] [cursor=pointer]
+          - generic [ref=f2e214]: To pick
+        - generic [ref=f2e215]: Tote to station · 1 tote
+        - generic [ref=f2e216]:
+          - generic [ref=f2e217]: Rack A2
+          - generic [ref=f2e220]: Pick station 3
+        - generic [ref=f2e221]:
+          - button "A-04" [ref=f2e222] [cursor=pointer]
+          - text: · ≈ 0:33 left
+  - region "Operations table" [ref=f2e223]:
+    - generic [ref=f2e224]:
+      - tablist [ref=f2e225]:
+        - tab "Robots 5/5" [selected] [ref=f2e226] [cursor=pointer]
+        - tab "Jobs 5" [ref=f2e227] [cursor=pointer]
+        - tab "Chargers 0/2" [ref=f2e228] [cursor=pointer]
+      - generic [ref=f2e229]: AH-A · Assembly Hall A
+    - table [ref=f2e231]:
+      - rowgroup [ref=f2e232]:
+        - row [ref=f2e233]:
+          - columnheader "Robot" [ref=f2e234]
+          - columnheader "Status" [ref=f2e235]
+          - columnheader "Task" [ref=f2e236]
+          - columnheader "Battery" [ref=f2e237]
+          - columnheader "Progress" [ref=f2e238]
+      - rowgroup [ref=f2e239]:
+        - row [ref=f2e240] [cursor=pointer]:
+          - cell "A-01 Tote AMR" [ref=f2e241]:
+            - generic [ref=f2e242]: A-01
+            - generic [ref=f2e243]: Tote AMR
+          - cell "To drop" [ref=f2e244]
+          - cell "J-0024 · Rack A1 → Pick station 1" [ref=f2e246]
+          - cell "63%" [ref=f2e247]
+          - cell [ref=f2e252]
+        - row [ref=f2e255] [cursor=pointer]:
+          - cell "A-02 Tote AMR" [ref=f2e256]:
+            - generic [ref=f2e257]: A-02
+            - generic [ref=f2e258]: Tote AMR
+          - cell "To pick" [ref=f2e259]
+          - cell "J-0021 · Inbound bay A → Rack A4" [ref=f2e261]
+          - cell "68%" [ref=f2e262]
+          - cell [ref=f2e267]
+        - row [ref=f2e270] [cursor=pointer]:
+          - cell "A-03 Tote AMR" [ref=f2e271]:
+            - generic [ref=f2e272]: A-03
+            - generic [ref=f2e273]: Tote AMR
+          - cell "To drop" [ref=f2e274]
+          - cell "J-0023 · Inbound bay A → Rack A1" [ref=f2e276]
+          - cell "73%" [ref=f2e277]
+          - cell [ref=f2e282]
+        - row [ref=f2e285] [cursor=pointer]:
+          - cell "A-04 Tote AMR" [ref=f2e286]:
+            - generic [ref=f2e287]: A-04
+            - generic [ref=f2e288]: Tote AMR
+          - cell "To pick" [ref=f2e289]
+          - cell "J-0025 · Rack A2 → Pick station 3" [ref=f2e291]
+          - cell "56%" [ref=f2e292]
+          - cell [ref=f2e297]
+        - row [ref=f2e300] [cursor=pointer]:
+          - cell "A-05 Tote AMR" [ref=f2e301]:
+            - generic [ref=f2e302]: A-05
+            - generic [ref=f2e303]: Tote AMR
+          - cell "To drop" [ref=f2e304]
+          - cell "J-0020 · Rack A5 → Pick station 2" [ref=f2e306]
+          - cell "58%" [ref=f2e307]
+          - cell [ref=f2e312]
+  - generic: Building the floor…

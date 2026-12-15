@@ -1,3 +1,4 @@
+import { SimulationBase, slider, toggle } from '@core/simulation.js';
 import { baseCurrent, channel, LED_FULL_AMPS, saturated, supplyCurrent } from './model.js';
 
 const CHANNELS = 2;
@@ -7,9 +8,9 @@ const FADE_TIME_CONSTANT = 0.15; // s, visual only: the eye sees PWM at 1 kHz as
  * Stateful simulation for the "Try it yourself" panel. The panel is generic: it reads `controls`,
  * `toggles`, `readouts`, `graph`, `status()` and `logLine()` from this class. Replace the physics, keep the shape.
  */
-export class Simulation {
+export class Simulation extends SimulationBase {
   constructor() {
-    this.listeners = new Set();
+    super();
     this.state = {
       running: false,
       mcuPowered: true,
@@ -17,7 +18,7 @@ export class Simulation {
       channels: Array.from({ length: CHANNELS }, () => ({ duty: 0.5, pinDuty: 0, ledAmps: 0, brightness: 0, shown: 0, floating: false })),
     };
     this.runLabels = ['Run firmware', 'Stop firmware'];
-    this.controls = this.state.channels.map((entry, index) => ({
+    this.controls = this.state.channels.map((entry, index) => slider({
       id: `duty${index + 1}`,
       label: `Channel ${index + 1} duty`,
       min: 0, max: 100, step: 1,
@@ -26,8 +27,8 @@ export class Simulation {
       format: (value) => `${value} %`,
     }));
     this.toggles = [
-      { id: 'mcu', label: 'MCU off', fault: true, get: () => !this.state.mcuPowered, set: (on) => this.setMcuPowered(!on) },
-      { id: 'pulldown', label: 'Remove pulldown', fault: true, get: () => !this.state.pulldownFitted, set: (on) => this.setPulldown(!on) },
+      toggle({ id: 'mcu', label: 'MCU off', fault: true, get: () => !this.state.mcuPowered, set: (on) => this.setMcuPowered(!on) }),
+      toggle({ id: 'pulldown', label: 'Remove pulldown', fault: true, get: () => !this.state.pulldownFitted, set: (on) => this.setPulldown(!on) }),
     ];
     this.readouts = {
       status: ['FIRMWARE', () => this.status()],
@@ -44,14 +45,6 @@ export class Simulation {
       levels: [],
       barLabel: 'LED 2',
     };
-  }
-
-  onEvent(listener) {
-    this.listeners.add(listener);
-  }
-
-  emit(text, kind = 'info') {
-    for (const listener of this.listeners) listener(text, kind);
   }
 
   status() {

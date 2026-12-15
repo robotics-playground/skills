@@ -1,13 +1,6 @@
 import * as THREE from 'three';
-import { glow, mesh, sphere, toon } from '../toon.js';
-
-/** Net colours on the board. Keep them equal to the wire colours in the build docs where the docs set any. */
-export const NET_COLORS = {
-  '+12V': 0xc62828,
-  GND: 0x2b2f36,
-  PWM: 0xf08a24,
-  LED: 0x3a77c9,
-};
+import { mesh, sphere } from './geometry.js';
+import { glow, material } from './materials.js';
 
 /** Polyline with rounded corners, so a tube follows straight runs and turns smoothly. */
 export function roundedPath(inputPoints, radius = 1.2) {
@@ -31,10 +24,10 @@ export function roundedPath(inputPoints, radius = 1.2) {
 }
 
 /** Tube along a path of points. Returns the mesh; its curve is on `userData.curve`. */
-export function wire(points, color, radius = 0.35, cornerRadius = 1.2) {
+export function wire(points, color, radius = 0.35, cornerRadius = 1.2, { kind = 'plastic' } = {}) {
   const curve = roundedPath(points, cornerRadius);
   const segments = Math.max(8, Math.round(curve.getLength() / 1.5));
-  const tube = mesh(new THREE.TubeGeometry(curve, segments, radius, 8, false), color, { edges: false });
+  const tube = mesh(new THREE.TubeGeometry(curve, segments, radius, 8, false), color, { edges: false, kind });
   tube.userData.curve = curve;
   return tube;
 }
@@ -78,7 +71,7 @@ export function arc(from, to, lift, steps = 8) {
 /** Translucent sleeve (heat shrink) between two points. */
 export function sleeve(from, to, radius) {
   const length = from.distanceTo(to);
-  const tube = mesh(new THREE.CylinderGeometry(radius, radius, length, 16), toon(0x1f2024, { opacity: 0.55 }), { edges: false });
+  const tube = mesh(new THREE.CylinderGeometry(radius, radius, length, 16), material(0x1f2024, { opacity: 0.55 }), { edges: false });
   tube.position.copy(from).add(to).multiplyScalar(0.5);
   tube.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
   return tube;

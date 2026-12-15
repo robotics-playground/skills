@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { baseCurrent, channel, LED_FULL_AMPS, saturated, supplyCurrent, TRANSISTOR_MAX_AMPS } from '../src/sim/model.js';
+import { validateSimulation } from '@core/simulation.js';
 import { Simulation } from '../src/sim/simulation.js';
 
 describe('channel model', () => {
@@ -27,6 +28,10 @@ describe('channel model', () => {
 });
 
 describe('Simulation', () => {
+  it('matches the core simulation interface', () => {
+    expect(validateSimulation(new Simulation())).toEqual([]);
+  });
+
   it('drives the LEDs only while the firmware runs', () => {
     const simulation = new Simulation();
     simulation.step(0.1);

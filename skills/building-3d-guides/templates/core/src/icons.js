@@ -1,4 +1,4 @@
-// 24 x 24 stroke icons, drawn for this guide.
+// 24 x 24 stroke icons (path data), drawn for these templates. Add project icons with registerIcons().
 const PATHS = {
   chip: 'M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M12 3v4 M15 3v4 M9 17v4 M12 17v4 M15 17v4 M3 9h4 M3 12h4 M3 15h4 M17 9h4 M17 12h4 M17 15h4',
   fan: 'M4 4h16v16H4z M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12c0-3 1-5 3-5 M12 12c3 0 5 1 5 3 M12 12c0 3-1 5-3 5 M12 12c-3 0-5-1-5-3',
@@ -43,9 +43,31 @@ const PATHS = {
   check: 'M5 12l5 5 9-10',
   flip: 'M4 9h16 M4 15h16 M12 3v4 M10 5l2-2 2 2 M12 21v-4 M10 19l2 2 2-2',
   xray: 'M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5',
+  pause: 'M8 5v14 M16 5v14',
+  stepBack: 'M6 5v14 M18 5l-9 7 9 7z',
+  stepForward: 'M18 5v14 M6 5l9 7-9 7z',
+  restart: 'M4 12a8 8 0 1 0 2.5-5.8 M4 4v5h5',
+  explode: 'M9 9h6v6H9z M4 4l3 3 M20 4l-3 3 M4 20l3-3 M20 20l-3-3',
+  layers: 'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',
+  arrowLeft: 'M19 12H5 M11 6l-6 6 6 6',
+  arrowRight: 'M5 12h14 M13 6l6 6-6 6',
+  steps: 'M4 6h2 M4 12h2 M4 18h2 M9 6h11 M9 12h11 M9 18h11',
+  sliders: 'M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M20 18h0 M14 4v4 M8 10v4 M16 16v4',
+  screw: 'M8 4h8v4H8z M10 8v12 M14 8v12 M10 11l4-1 M10 15l4-1 M10 19l4-1',
   extrusion: 'M6 3h12v18H6z M10 3v3h4V3 M10 21v-3h4v3 M6 8h3v3H6 M18 8h-3v3h3 M6 13h3v3H6 M18 13h-3v3h3',
 };
 
+/** Add or replace icons: { name: 'svg path data for a 24 x 24 view box' }. */
+export function registerIcons(paths) {
+  Object.assign(PATHS, paths);
+}
+
+/** Names of all known icons. */
+export function iconNames() {
+  return Object.keys(PATHS);
+}
+
+/** Inline SVG string of a stroke icon. Unknown names fall back to `info`. */
 export function icon(name, size = 22) {
   const path = PATHS[name] ?? PATHS.info;
   return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;

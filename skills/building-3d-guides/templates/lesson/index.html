@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Interactive 3D build guide." />
     <title>Build Guide</title>
+    <link rel="icon" href="data:," />
   </head>
   <body>
     <div id="app">
@@ -14,6 +15,7 @@
         <button class="nav-item" data-page="lessons"></button>
         <button class="nav-item" data-page="parts"></button>
         <button class="nav-item" data-page="reference"></button>
+        <label class="theme-picker"><span>STYLE</span><select id="theme-picker" aria-label="Visual style"></select></label>
         <div class="nav-foot" id="nav-foot"></div>
       </nav>
 
@@ -44,22 +46,24 @@
         <div id="stage" class="stage"></div>
         <svg id="leaders" class="leaders"></svg>
         <div id="callouts" class="callouts"></div>
+        <div id="selection" class="selection-layer"></div>
         <div id="tooltip" class="tooltip" hidden></div>
         <div class="minimap" id="minimap" hidden>
           <div class="minimap-head"><span>SCHEMATIC</span><button id="minimap-toggle" aria-label="Enlarge schematic"></button></div>
           <div id="minimap-body"></div>
         </div>
-        <div class="hint">Drag or WASD to pan · Q / E to rotate · Right-drag to orbit (also under the board) · Scroll to zoom</div>
+        <div class="hint">Drag or WASD to pan · Q / R rotate · E explode · Right-drag to orbit · Scroll to zoom</div>
         <div class="toolbar" id="toolbar"></div>
         <div class="note">3D parts are visual models. Sizes marked estimate in the docs.</div>
       </main>
 
+      <div class="playbar-slot"><div id="playbar"></div></div>
+
       <section class="panel">
         <div class="tabs" role="tablist" id="tabs"></div>
         <div class="panel-body" id="panel-body"></div>
+        <section class="try" id="try" hidden></section>
       </section>
-
-      <section class="try" id="try"></section>
 
       <section class="strip">
         <div class="strip-head"><h2>LESSONS</h2></div>

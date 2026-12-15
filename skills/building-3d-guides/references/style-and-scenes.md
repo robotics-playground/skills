@@ -1,4 +1,6 @@
-# Visual style and scenes
+# Visual style and scenes (lesson shell)
+
+This page describes the lesson shell's default look (the "Ink toon" recipe) and its scene API. Other looks: `style-recipes.md`. How much detail a model needs: `detail-standard.md`. Set `look: 'physical'` in `src/data/guide.js` for the studio-material look.
 
 ## Look
 
@@ -13,7 +15,7 @@
 
 - One file per family in `src/three/parts/`. One parameter block per part at the top of the function.
 - Every dimension in mm with a source comment: `// (datasheet)`, `// (listing)`, `// (estimate)`. Visual models only.
-- Build a part with `part(label, pins)`: `label` shows on hover; `pins` are named local points. `pinWorld(part, name)` gives the world point for wires, plugs and callout anchors.
+- Build a part with `part(label, pins)` from `@core/part.js`: `label` shows on hover; `pins` are named local points. `pinWorld(part, name)` gives the world point for wires, plugs and callout anchors.
 - Hover label states reference, value and role: `R1 · 470 Ω base resistor`.
 - A part whose colour changes at run time needs its own material (`uniqueToon`, or a `MeshBasicMaterial` for light).
 - Use real colour codes: resistor bands, wire colours from the pin map, connector housings.

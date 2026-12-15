@@ -1,0 +1,16 @@
+{
+  "name": "3d-guides-core",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Shared modules of the 3D guide shells. Installed only to run the core unit tests; shells import src/ directly.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.1"
+  }
+}

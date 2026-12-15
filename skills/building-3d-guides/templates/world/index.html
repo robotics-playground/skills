@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live operations dashboard over a 3D world: an AMR fleet on two factory sites." />
+    <title>Fleet Floor</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="logo" id="logo"></div>
+        <div class="search" id="search-box">
+          <span class="search-icon" id="search-icon"></span>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search robots, jobs, zones…" aria-label="Search robots, jobs and zones" />
+          <kbd>/</kbd>
+          <div class="search-results" id="search-results" role="listbox" hidden></div>
+        </div>
+        <div class="site-switch">
+          <button class="site-button" id="site-button" aria-haspopup="listbox" aria-expanded="false"></button>
+          <div class="site-menu" id="site-menu" role="listbox" hidden></div>
+        </div>
+        <div class="live"><span class="live-dot"></span><span>Live</span><b id="clock">08:40</b></div>
+        <div class="sim" id="sim"></div>
+        <div class="bell-wrap">
+          <button class="bell" id="bell" aria-label="Alerts"><span class="badge" id="badge" hidden>0</span></button>
+          <div class="alerts" id="alerts" hidden></div>
+        </div>
+        <label class="theme-picker" title="Visual style (T)"><span>Style</span><select id="theme-picker" aria-label="Visual style"></select></label>
+        <div class="user"><span class="avatar">OL</span><span class="user-text"><b>Ops lead</b><small>Shift B · North Works</small></span></div>
+      </header>
+
+      <main class="viewport" id="viewport">
+        <div class="stage" id="stage"></div>
+        <div class="selection-layer" id="selection"></div>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <nav class="controls" id="controls" aria-label="Camera and simulation"></nav>
+        <div class="hint">Drag to pan · right-drag to orbit · scroll to zoom · <kbd>?</kbd> keys</div>
+      </main>
+
+      <section class="kpis" id="kpis" aria-label="Key figures"></section>
+      <aside class="card inspector" id="inspector" aria-label="Inspector"></aside>
+      <section class="card tracker" id="tracker" aria-label="Job tracking"></section>
+      <section class="card ops" id="ops" aria-label="Operations table">
+        <div class="ops-head">
+          <div class="tabs" role="tablist" id="tabs"></div>
+          <span class="ops-site" id="ops-site"></span>
+        </div>
+        <div class="table-wrap"><table class="table" id="table"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+      </section>
+
+      <div class="help" id="help" hidden>
+        <div class="help-card card" role="dialog" aria-label="Keyboard shortcuts">
+          <button class="icon-button help-close" id="help-close" aria-label="Close"></button>
+          <h2>Keyboard</h2>
+          <dl id="help-keys"></dl>
+        </div>
+      </div>
+
+      <div class="loader" id="loader"><div class="loader-mark" id="loader-mark"></div><div>Building the floor…</div></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

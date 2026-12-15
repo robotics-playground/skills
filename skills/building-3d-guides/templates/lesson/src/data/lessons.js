@@ -4,6 +4,9 @@ import { firmwareConfig } from '../sim/firmwareConfig.js';
 // **key words** highlighted, 2-3 terms, short numbered steps, safety warnings word for word from the docs.
 // callouts[].at = card position in % of the viewport; anchor = scene anchor name (src/three/scenes.js).
 // pins.signals filters docs/pinmap.csv by its Signal column; parts lists BOM refs; specs = [item, value, source].
+// steps[]: { text, parts: [scene group keys] }. Keys are BOM refs (R1, J3, LED1, PS1, H1) or the scene groups
+// 'board', 'wires', 'mounts', 'labels', 'case', 'cables', 'machine' (src/three/*). Each step animates its parts in;
+// a step with no parts is a check. Optional `seconds` per step (default 1.6 s at 1x).
 
 const config = firmwareConfig();
 
@@ -27,8 +30,14 @@ export const lessons = [
       { icon: 'bolt', title: '12 V adapter', text: 'Into J4, the screw terminal.', anchor: 'supply', at: [70, 6] },
       { icon: 'plug', title: 'LED strips', text: 'One plug per strip.', anchor: 'strip2', at: [70, 70] },
     ],
+    steps: [
+      { text: 'The **board** carries the channel parts and the sockets.', parts: ['board'] },
+      { text: 'The **MCU module** plugs into **J3**.', parts: ['U1'] },
+      { text: 'The **12 V adapter** goes into the screw terminal **J4**.', parts: ['PS1'] },
+      { text: 'Each **LED strip** plugs into **J1** or **J2**.', parts: ['LED1', 'LED2'] },
+    ],
     pins: { signals: ['PWM', 'GND', '+12V in'] },
-    parts: ['U1', 'J3', 'J4', 'PCB', 'PS1'],
+    parts: ['U1', 'J3', 'J4', 'PCB', 'PS1', 'LED1', 'LED2'],
     specs: [
       ['Supply', '12 V, 1 A', 'BOM'],
       ['LED current', 'about 80 mA per strip', 'estimate'],
@@ -58,8 +67,16 @@ export const lessons = [
       { icon: 'resistor', title: 'R3 · 10 kΩ', text: 'Base pulldown.', anchor: 'R3', at: [70, 40] },
       { icon: 'plug', title: 'J1 · XH 2P', text: 'Pin 1 +12V, pin 2 LED −.', anchor: 'plug1', at: [4, 66] },
     ],
+    steps: [
+      { text: '**R1** carries the PWM signal to the base.', parts: ['R1'] },
+      { text: '**R3** pulls the base to GND.', parts: ['R3'] },
+      { text: '**Q1** switches the LED **−** wire to GND.', parts: ['Q1'] },
+      { text: '**J1** takes the strip plug; **J3** takes the MCU module.', parts: ['J1', 'J3'] },
+      { text: 'Wires on the **solder side** join the parts.', parts: ['wires'] },
+      { text: 'Plug in the **MCU module** and the **LED strip**.', parts: ['U1', 'LED1'] },
+    ],
     pins: { signals: ['PWM', 'LED −', '+12V'] },
-    parts: ['R1', 'Q1', 'R3', 'J1', 'LED1'],
+    parts: ['R1', 'Q1', 'R3', 'J1', 'J3', 'LED1'],
     specs: [
       ['Base current', '5.5 mA', 'calculated: (3.3 − 0.7) V / 470 Ω'],
       ['Q1 max current', '200 mA', 'datasheet'],
@@ -84,11 +101,13 @@ export const lessons = [
       { icon: 'xray', text: '**X-ray** shows the wiring through the board.' },
     ],
     steps: [
-      'Solder the low parts first: **R1–R4**.',
-      'Solder **Q1** and **Q2**. Flat face to the right.',
-      'Solder **J1**, **J2**, **J3** and **J4**.',
-      'Lay the **GND** and **+12V** rails, then the signal wires.',
-      'Check **continuity** of every net before power-up.',
+      { text: 'Solder the low parts first: **R1–R4**.', parts: ['R1', 'R2', 'R3', 'R4'] },
+      { text: 'Solder **Q1** and **Q2**. Flat face to the right.', parts: ['Q1', 'Q2'] },
+      { text: 'Solder **J1**, **J2**, **J3** and **J4**.', parts: ['J1', 'J2', 'J3', 'J4'] },
+      { text: 'Lay the **GND** and **+12V** rails, then the signal wires.', parts: ['wires'] },
+      { text: 'Check **continuity** of every net before power-up.', parts: [] },
+      { text: 'Screw the three **M2 standoffs** into H1, H2 and H3.', parts: ['mounts'] },
+      { text: 'Plug the **MCU module** into **J3**.', parts: ['U1'] },
     ],
     callouts: [
       { icon: 'chip', title: 'J3 socket', text: 'MCU module plugs in here.', anchor: 'J3', at: [4, 6] },
@@ -96,15 +115,18 @@ export const lessons = [
       { icon: 'plug', title: 'J1, J2', text: 'LED plugs on the front edge.', anchor: 'J2', at: [70, 70] },
     ],
     pins: { signals: ['PWM', 'GND'] },
-    parts: ['PCB', 'R1', 'R3', 'Q1', 'J1', 'J3', 'J4'],
+    parts: ['PCB', 'R1', 'R2', 'R3', 'R4', 'Q1', 'Q2', 'J1', 'J2', 'J3', 'J4', 'H1', 'U1'],
     specs: [
       ['Board', '19 x 16 holes, 48.3 x 40.6 mm', 'docs/wiring.md 2'],
+      ['Mounting', '3 x M2 standoff, 10 mm', 'docs/wiring.md 2'],
       ['Hole pitch', '2.54 mm', 'datasheet'],
     ],
     config,
     readouts: ['status', 'led1', 'led2'],
     schematic: 'channel',
     xray: true,
+    // Section view in themes that ask for one (cutaway-textbook): plane through the centre of these groups.
+    section: { keys: ['J3', 'U1'], normal: [1, 0, 0] },
   },
   {
     id: 'machine',
@@ -122,6 +144,11 @@ export const lessons = [
       { icon: 'box', title: 'Controller box', text: 'On the table, near the back.', anchor: 'box', at: [4, 60] },
       { icon: 'cable', title: 'Cables', text: 'Up the back panel.', anchor: 'cables', at: [40, 74] },
       { icon: 'plug', title: 'LED strip 1', text: 'On the back panel.', anchor: 'strip1', at: [66, 8] },
+    ],
+    steps: [
+      { text: 'The **controller box** sits on the table top, near the back.', parts: ['case', 'board'] },
+      { text: 'Stick the **LED strips** to the back panel.', parts: ['LED1', 'LED2'] },
+      { text: 'Run each **cable** up the back panel. Cut it to the route + 10 cm.', parts: ['cables'] },
     ],
     pins: { signals: ['LED −', '+12V'] },
     parts: ['LED1', 'LED2', 'PS1'],

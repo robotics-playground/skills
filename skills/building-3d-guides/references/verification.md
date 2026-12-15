@@ -47,3 +47,16 @@ Look for duplicated code, long functions, long parameter lists, dead code and op
 ## Report
 
 State what was verified and how (tests, screenshots). List the estimates the user must measure on the real parts. List open conflicts with numbers.
+
+## Shell tests (world and tour)
+
+| Shell | Test | Proves |
+|---|---|---|
+| world | Same seed gives the same state after N steps | The simulation is deterministic |
+| world | No two robots in one cell; battery ≥ 0; every job ends | Simulation rules hold |
+| world | KPI values equal a recomputation from the state | Panels and 3D read one state |
+| tour | FK of IK returns the target within 0.5 mm; unreachable targets are rejected | Kinematics are right |
+| tour | Trajectory stays under max speed and acceleration and ends on the target | Motion is physical |
+| tour | Demo routine finishes; URL state round-trip; spec table equals `product.js` | Behaviour and data match |
+
+Run all: `cd templates/<core|lesson|world|tour> && npm test`. A change to core must keep every shell green.

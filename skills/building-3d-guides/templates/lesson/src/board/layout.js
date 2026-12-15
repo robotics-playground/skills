@@ -20,6 +20,14 @@ export const ROW = {
 const FIRST_SOCKET_COLUMN = 1; // pin 1 of J3
 const SOCKET_PINS = 10;
 export const J4_COLUMNS = { plus: 15, ground: 17 };
+// Mounting holes for M2 standoffs: two front corners and one back hole between J3 and J4.
+// The rails stop one hole short of the side edges, so the standoffs clear them.
+export const MOUNT_HOLES = { H1: [0, 15], H2: [18, 15], H3: [12, 0] };
+export const MOUNT = {
+  headDiameter: 4.0, // M2 pan head, ISO 7045 (datasheet)
+  standoffHex: 3.5, // M2 brass hex standoff across flats (listing)
+  standoffLength: 10, // (listing)
+};
 
 // Body outline on the top side, in holes. Values: resistor DIN0207 6.3 x 2.5 mm, TO-92 4.6 x 3.3 mm,
 // XH housing (n-1) x 2.5 + 4.9 by 5.75 mm, KF301 10 x 7.6 mm (datasheets, typical).
@@ -77,6 +85,15 @@ function socketPart(usedNets) {
   };
 }
 
+function mountParts() {
+  return Object.entries(MOUNT_HOLES).map(([ref, [column, row]]) => ({
+    ref, type: 'mount',
+    pins: { 1: [column, row] },
+    nets: { 1: null },
+    body: { column: [column - half(MOUNT.headDiameter), column + half(MOUNT.headDiameter)], row: [row - half(MOUNT.headDiameter), row + half(MOUNT.headDiameter)] },
+  }));
+}
+
 function powerPart() {
   return {
     ref: 'J4', type: 'terminal',
@@ -111,11 +128,11 @@ function computeLayout({ channels = [1, 2], power = true } = {}) {
   const extra = power ? [powerPart()] : [];
   const usedNets = new Set([...channelPartList, ...extra].flatMap((part) => Object.values(part.nets)).filter(Boolean));
   usedNets.add('GND');
-  const parts = [socketPart(usedNets), ...channelPartList, ...extra];
+  const parts = [socketPart(usedNets), ...channelPartList, ...extra, ...mountParts()];
 
-  const lastColumn = power ? COLUMNS - 1 : channelColumn(Math.max(...channels)) + CHANNEL_WIDTH - 1;
-  const buses = [{ net: 'GND', points: [[0, ROW.busGnd], [lastColumn, ROW.busGnd]] }];
-  if (power) buses.push({ net: '+12V', points: [[0, ROW.bus12V], [lastColumn, ROW.bus12V]] });
+  const lastColumn = power ? COLUMNS - 2 : channelColumn(Math.max(...channels)) + CHANNEL_WIDTH - 1;
+  const buses = [{ net: 'GND', points: [[1, ROW.busGnd], [lastColumn, ROW.busGnd]] }];
+  if (power) buses.push({ net: '+12V', points: [[1, ROW.bus12V], [lastColumn, ROW.bus12V]] });
 
   const pads = parts.flatMap((part) => Object.entries(part.pins).map(([pin, [column, row]]) => ({ column, row, net: part.nets[pin] })));
   const groups = new Map();

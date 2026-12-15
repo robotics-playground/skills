@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Step-by-step concept lessons drawn as isometric diagrams." />
+    <title>ROS 2 in Blocks</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="top">
+        <button class="icon-btn narrow-only" id="open-tree" aria-label="Open the course list" aria-controls="tree"></button>
+        <a class="brand" href="#" id="brand"><span class="brand-mark" id="brand-mark"></span><span class="brand-name" id="brand-name"></span></a>
+        <button class="search-btn" id="search-open" aria-haspopup="dialog"><span class="search-icon" id="search-icon"></span><span class="search-label">Search lessons and steps</span><kbd>⌘K</kbd></button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme"></button>
+      </header>
+
+      <aside class="tree drawer drawer-left" id="tree" aria-label="Course">
+        <div class="tree-head"><span class="tree-title"><span id="tree-icon"></span>Course</span><span class="tree-count" id="tree-count"></span></div>
+        <nav class="tree-list" id="tree-list"></nav>
+        <div class="tree-foot">
+          <span>Progress</span>
+          <div class="bar" role="progressbar" aria-label="Lessons done" id="progress-bar"><div class="bar-fill" id="progress-fill"></div></div>
+          <span class="tree-done" id="progress-text">0 / 0</span>
+        </div>
+      </aside>
+
+      <main class="center" id="center">
+        <section class="lesson-head">
+          <h1 id="lesson-title"></h1>
+          <div class="lesson-meta">
+            <div class="chapter-badge"><span class="chapter-num" id="chapter-num"></span><span id="chapter-name"></span></div>
+            <div class="lesson-of" id="lesson-of"></div>
+          </div>
+          <div class="lesson-icon" id="lesson-icon"></div>
+        </section>
+
+        <section class="diagram-card">
+          <svg id="diagram" class="diagram" role="img" aria-label="Diagram"></svg>
+        </section>
+
+        <section class="stepper-card" aria-label="Steps in this lesson">
+          <div class="stepper-head">
+            <span class="eyebrow">In this lesson</span>
+            <span class="stepper-keys"><kbd>←</kbd><kbd>→</kbd> to step</span>
+            <span class="stepper-count" id="step-count"></span>
+          </div>
+          <ol class="stepper" id="stepper"></ol>
+        </section>
+      </main>
+
+      <aside class="side drawer drawer-right" id="side" aria-label="Step details">
+        <button class="icon-btn drawer-close narrow-only" id="close-side" aria-label="Close step details"></button>
+        <section class="card step-card">
+          <div class="step-meta"><span class="eyebrow" id="step-of"></span><span class="kind" id="step-kind"></span></div>
+          <h2 id="step-title"></h2>
+          <div class="step-text" id="step-text"></div>
+          <div class="notice" id="step-notice" hidden><span class="notice-tag">Notice</span><p id="step-notice-text"></p></div>
+          <div class="nav-row">
+            <button class="btn" id="back"></button>
+            <button class="btn primary" id="next"></button>
+          </div>
+        </section>
+        <section class="card code-card">
+          <div class="code-head"><span id="code-icon"></span><span id="code-file"></span><span class="code-lang">rclpy</span></div>
+          <pre class="code" id="code" tabindex="0" aria-label="Code for this lesson"></pre>
+        </section>
+        <section class="card state-card" aria-live="polite">
+          <h3 id="state-title"></h3>
+          <div class="state-rows" id="state-rows"></div>
+        </section>
+      </aside>
+
+      <nav class="mobile-bar narrow-only" aria-label="Step navigation">
+        <button class="icon-btn" id="m-back" aria-label="Previous step"></button>
+        <button class="m-title" id="m-open-side" aria-controls="side"><span class="eyebrow" id="m-step-of"></span><span id="m-step-title"></span></button>
+        <button class="icon-btn primary" id="m-next" aria-label="Next step"></button>
+      </nav>
+
+      <div class="scrim" id="scrim" hidden></div>
+
+      <div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+        <div class="search-card">
+          <div class="search-field"><span id="search-field-icon"></span><input id="search-input" type="search" placeholder="Search lessons and steps" autocomplete="off" aria-controls="search-results" /><kbd>Esc</kbd></div>
+          <ul class="search-results" id="search-results" role="listbox"></ul>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

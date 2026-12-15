@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive 3D product tour and simulator of a 4-DOF desk robot arm on an engineering drawing sheet." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ebe4d2'/%3E%3Cpath d='M3 13h10M5 13l2-5 5-3' stroke='%23e2662a' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+    <title>ARM-4 Desk Manipulator</title>
+  </head>
+  <body>
+    <div id="sheet" class="sheet">
+      <div class="zones zones-top" aria-hidden="true"></div>
+      <div class="zones zones-bottom" aria-hidden="true"></div>
+      <div class="zones zones-left" aria-hidden="true"></div>
+      <div class="zones zones-right" aria-hidden="true"></div>
+
+      <header class="title-block top" id="title-top"></header>
+
+      <main class="viewport" id="viewport">
+        <div class="stage" id="stage"></div>
+        <div class="overlay" id="overlay"></div>
+        <div class="labels" id="labels"></div>
+        <div class="spec-tip" id="spec-tip" hidden></div>
+        <div class="readout" id="readout"></div>
+        <div class="note" id="note" hidden></div>
+        <div class="hint" id="hint"></div>
+        <aside class="column left" id="col-left" data-drawer="control"></aside>
+        <aside class="column right" id="col-right" data-drawer="data"></aside>
+      </main>
+
+      <footer class="title-block bottom" id="title-bottom"></footer>
+      <nav class="drawer-tabs" id="drawer-tabs" aria-label="Panels"></nav>
+    </div>
+
+    <div class="loader" id="loader" role="status" aria-live="polite"></div>
+    <div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

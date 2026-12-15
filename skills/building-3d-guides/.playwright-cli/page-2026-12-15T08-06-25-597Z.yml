@@ -1,0 +1,169 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: Fleet Floor
+    - generic [ref=e9]:
+      - searchbox "Search robots, jobs and zones" [ref=e13]
+      - generic [ref=e14]: /
+    - button "AH-A Assembly Hall A 60 % stock · 5/5 active" [ref=e16] [cursor=pointer]:
+      - generic [ref=e17]: AH-A
+      - generic [ref=e18]:
+        - generic [ref=e19]: Assembly Hall A
+        - generic [ref=e20]: 60 % stock · 5/5 active
+    - generic [ref=e23]:
+      - generic [ref=e25]: Live
+      - generic [ref=e26]: 08:43
+    - generic [ref=e27]:
+      - button "Pause or run the simulation" [ref=e28] [cursor=pointer]
+      - button "Simulation speed" [ref=e31] [cursor=pointer]: 1×
+    - button "Alerts" [ref=e33] [cursor=pointer]
+    - generic "Visual style (T)" [ref=e36]:
+      - generic [ref=e37]: Style
+      - combobox "Visual style" [ref=e38] [cursor=pointer]:
+        - option "Soft toy" [selected]
+        - option "Dark lab"
+        - option "Map"
+    - generic [ref=e39]: OL
+  - main [ref=e41]:
+    - generic: A-02 · To pick
+    - navigation "Camera and simulation" [ref=e44]:
+      - button "Zoom in (+)" [ref=e45] [cursor=pointer]
+      - button "Zoom out (−)" [ref=e48] [cursor=pointer]
+      - button "Rotate left (Q)" [ref=e51] [cursor=pointer]
+      - button "Rotate right (R)" [ref=e54] [cursor=pointer]
+      - button "Home view of the site (H)" [ref=e58] [cursor=pointer]
+      - 'button "Low quality: no shadows, fewer trees (L)" [ref=e61] [cursor=pointer]'
+      - button "Keyboard shortcuts (?)" [ref=e64] [cursor=pointer]
+  - region "Key figures" [ref=e67]:
+    - generic [ref=e72]:
+      - generic [ref=e73]: Throughput
+      - generic [ref=e74]:
+        - generic [ref=e75]: "200"
+        - generic [ref=e76]: jobs/h
+      - generic [ref=e77]: 10 done · last 3 min
+    - generic [ref=e82]:
+      - generic [ref=e83]: Robots active
+      - generic [ref=e84]:
+        - generic [ref=e85]: "5"
+        - generic [ref=e86]: / 5
+      - generic [ref=e87]: 0 charging · 0 idle
+    - generic [ref=e92]:
+      - generic [ref=e93]: On-time jobs
+      - generic [ref=e94]:
+        - generic [ref=e95]: "100.0"
+        - generic [ref=e96]: "%"
+      - generic [ref=e97]: within 3 min · 0 queued
+  - complementary "Inspector" [ref=e98]:
+    - generic [ref=e99]:
+      - generic [ref=e103]:
+        - text: Tote AMR · AH-A
+        - heading "A-02" [level=2] [ref=e104]
+      - button "Fly to it" [ref=e105] [cursor=pointer]
+      - button "Close" [ref=e108] [cursor=pointer]
+    - generic [ref=e111]:
+      - generic [ref=e112]:
+        - generic [ref=e113]: To pick
+        - generic [ref=e114]: Lane 16/6
+      - generic [ref=e115]:
+        - generic [ref=e116]: Battery
+        - generic [ref=e119]: 68 %
+      - generic [ref=e122]: Current job
+      - generic [ref=e123]:
+        - button "J-0021" [ref=e124] [cursor=pointer]
+        - generic [ref=e125]: Put away
+        - generic [ref=e126]: To pick
+      - generic [ref=e127]: Inbound bay A → Rack A4
+      - generic [ref=e130]:
+        - generic [ref=e131]: Model
+        - generic [ref=e132]: TC-60 tote carrier
+      - generic [ref=e133]:
+        - generic [ref=e134]: Speed
+        - generic [ref=e135]: 1.10 m/s
+      - generic [ref=e136]:
+        - generic [ref=e137]: Carrying
+        - generic [ref=e138]: empty
+      - generic [ref=e139]:
+        - generic [ref=e140]: Route left
+        - generic [ref=e141]: 4.8 m
+      - generic [ref=e142]:
+        - generic [ref=e143]: Odometer
+        - generic [ref=e144]: 0.17 km
+      - generic [ref=e145]:
+        - generic [ref=e146]: Home
+        - generic [ref=e147]: Parking H2
+  - region "Job tracking" [ref=e148]:
+    - generic [ref=e149]:
+      - heading "Job tracking" [level=3] [ref=e150]
+      - generic [ref=e153]: selected
+    - list [ref=e155]:
+      - listitem [ref=e156]:
+        - generic [ref=e160]: Assigned
+        - generic [ref=e161]: 08:42:21
+      - listitem [ref=e162]:
+        - generic [ref=e164]: To pick
+        - generic [ref=e165]: 08:42:21
+      - listitem [ref=e166]:
+        - generic [ref=e168]: Picked
+        - generic [ref=e169]: ETA 08:43:07
+      - listitem [ref=e170]:
+        - generic [ref=e172]: To drop
+        - generic [ref=e173]: ETA 08:43:07
+      - listitem [ref=e174]:
+        - generic [ref=e176]: Done
+        - generic [ref=e177]: ETA 08:43:34
+  - region "Operations table" [ref=e178]:
+    - generic [ref=e179]:
+      - tablist [ref=e180]:
+        - tab "Robots 5/5" [selected] [ref=e181] [cursor=pointer]
+        - tab "Jobs 5" [ref=e182] [cursor=pointer]
+        - tab "Chargers 0/2" [ref=e183] [cursor=pointer]
+      - generic [ref=e184]: AH-A · Assembly Hall A
+    - table [ref=e186]:
+      - rowgroup [ref=e187]:
+        - row [ref=e188]:
+          - columnheader "Robot" [ref=e189]
+          - columnheader "Status" [ref=e190]
+          - columnheader "Task" [ref=e191]
+          - columnheader "Battery" [ref=e192]
+          - columnheader "Progress" [ref=e193]
+      - rowgroup [ref=e194]:
+        - row [ref=e195] [cursor=pointer]:
+          - cell "A-01 Tote AMR" [ref=e196]:
+            - generic [ref=e197]: A-01
+            - generic [ref=e198]: Tote AMR
+          - cell "To drop" [ref=e199]
+          - cell "J-0024 · Rack A1 → Pick station 1" [ref=e201]
+          - cell "63%" [ref=e202]
+          - cell [ref=e207]
+        - row [ref=e210] [cursor=pointer]:
+          - cell "A-02 Tote AMR" [ref=e211]:
+            - generic [ref=e212]: A-02
+            - generic [ref=e213]: Tote AMR
+          - cell "To pick" [ref=e214]
+          - cell "J-0021 · Inbound bay A → Rack A4" [ref=e216]
+          - cell "68%" [ref=e217]
+          - cell [ref=e222]
+        - row [ref=e225] [cursor=pointer]:
+          - cell "A-03 Tote AMR" [ref=e226]:
+            - generic [ref=e227]: A-03
+            - generic [ref=e228]: Tote AMR
+          - cell "To drop" [ref=e229]
+          - cell "J-0023 · Inbound bay A → Rack A1" [ref=e231]
+          - cell "73%" [ref=e232]
+          - cell [ref=e237]
+        - row [ref=e240] [cursor=pointer]:
+          - cell "A-04 Tote AMR" [ref=e241]:
+            - generic [ref=e242]: A-04
+            - generic [ref=e243]: Tote AMR
+          - cell "To pick" [ref=e244]
+          - cell "J-0025 · Rack A2 → Pick station 3" [ref=e246]
+          - cell "56%" [ref=e247]
+          - cell [ref=e252]
+        - row [ref=e255] [cursor=pointer]:
+          - cell "A-05 Tote AMR" [ref=e256]:
+            - generic [ref=e257]: A-05
+            - generic [ref=e258]: Tote AMR
+          - cell "To drop" [ref=e259]
+          - cell "J-0020 · Rack A5 → Pick station 2" [ref=e261]
+          - cell "58%" [ref=e262]
+          - cell [ref=e267]
+  - generic: Building the floor…
