@@ -1,0 +1,8 @@
+_raw/
+*.mp4
+*.webm
+*.mkv
+.playwright-cli/
+# single video frames stay local; contact sheets are committed
+**/frames/**/*.jpg
+!**/frames/00-contact*.jpg
